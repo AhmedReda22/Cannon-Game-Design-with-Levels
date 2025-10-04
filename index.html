@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Cannon Game</title>
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+    <div id="game-container">
+        <div id="welcome-page" class="game-page active">
+            <h1>🎯 Welcome to Cannon Game!</h1>
+            <p>Hit the target with your cannon in 3 chances!</p>
+            <button id="start-game-btn">Start Game</button>
+        </div>
+
+        <div id="level-selection-page" class="game-page">
+            <h1>Choose Your Level</h1>
+            <div id="level-buttons">
+                <button class="level-btn" data-level="1">Level 1</button>
+                <button class="level-btn" data-level="2">Level 2</button>
+                <button class="level-btn" data-level="3">Level 3</button>
+                <button class="level-btn" data-level="4">Level 4</button>
+                <button class="level-btn" data-level="5">Level 5</button>
+            </div>
+            <button id="back-to-welcome-btn">Back</button>
+        </div>
+
+        <div id="gameplay-page" class="game-page">
+            <h2 id="current-level-display">Level 1</h2>
+            <canvas id="gameCanvas"></canvas>
+            <div id="game-controls">
+                <div id="controls-left">
+                    <label for="angle-slider">Angle: <span id="angle-value">45</span>°</label>
+                    <input type="range" id="angle-slider" min="0" max="90" value="45">
+                    <label for="power-slider">Power: <span id="power-value">50</span>%</label>
+                    <input type="range" id="power-slider" min="10" max="100" value="50">
+                </div>
+                <div id="controls-right">
+                    <p>Chances Left: <span id="chances-left">3</span></p>
+                    <button id="fire-btn">🔥 Fire!</button>
+                    <button id="back-to-levels-btn">Back to Levels</button>
+                </div>
+            </div>
+        </div>
+
+        <div id="game-over-page" class="game-page">
+            <h1 id="game-over-message"></h1>
+            <div id="game-over-buttons">
+                <button id="retry-btn">Retry Level</button>
+                <button id="next-level-btn" style="display: none;">Next Level</button>
+                <button id="choose-level-btn">Choose Level</button>
+                <button id="return-to-welcome-btn">Return to Welcome</button>
+            </div>
+        </div>
+    </div>
+
+    <script src="js/game.js"></script>
+</body>
+</html>
